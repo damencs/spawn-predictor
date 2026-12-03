@@ -165,6 +165,11 @@ public class DisplayModeOverlay extends Overlay
 	private LocalPoint getCenterLocalPoint(int regionX, int regionY, int size)
 	{
 		// Region Coords are treated as the 'SW' tile
+		if (client.getLocalPlayer() == null)
+		{
+			return null;
+		}
+
 		LocalPoint lp = LocalPoint.fromWorld(client,
 				WorldPoint.fromRegion(
 						client.getLocalPlayer().getWorldLocation().getRegionID(),

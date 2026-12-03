@@ -255,7 +255,7 @@ public class SpawnPredictorPlugin extends Plugin implements KeyListener
 	@Subscribe
 	private void onGameTick(GameTick event)
 	{
-		if (!runLegacyConfigCheck && client.getLocalPlayer().getName() != null)
+		if (!runLegacyConfigCheck && client.getLocalPlayer() != null && client.getLocalPlayer().getName() != null)
 		{
 			processLegacyAccountMemories(client.getLocalPlayer().getName());
 			runLegacyConfigCheck = true;
@@ -296,7 +296,7 @@ public class SpawnPredictorPlugin extends Plugin implements KeyListener
 			return;
 		}
 
-		if (!runLegacyConfigCheck && client.getLocalPlayer().getName() != null)
+		if (!runLegacyConfigCheck && client.getLocalPlayer() != null && client.getLocalPlayer().getName() != null)
 		{
 			processLegacyAccountMemories(client.getLocalPlayer().getName());
 			runLegacyConfigCheck = true;
